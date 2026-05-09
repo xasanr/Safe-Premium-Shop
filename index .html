@@ -1,0 +1,318 @@
+ <!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Safe Premium Shop</title>
+
+<style>
+
+body{
+    margin:0;
+    padding:0;
+    background:#0f172a;
+    font-family:Arial,sans-serif;
+    color:white;
+}
+
+.title{
+    text-align:center;
+    padding:20px;
+    font-size:30px;
+    font-weight:bold;
+}
+
+.container{
+    width:95%;
+    margin:auto;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+    padding-bottom:100px;
+}
+
+.card{
+    width:250px;
+    background:#1e293b;
+    border-radius:10px;
+    overflow:hidden;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:scale(1.03);
+}
+
+.card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+}
+
+.card-body{
+    padding:15px;
+}
+
+.card-body h3{
+    margin:0;
+    margin-bottom:10px;
+}
+
+.price{
+    color:#22c55e;
+    font-size:20px;
+    margin-bottom:15px;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    border:none;
+    border-radius:5px;
+    background:#22c55e;
+    color:white;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    opacity:0.9;
+}
+
+.cart{
+    position:fixed;
+    left:0;
+    bottom:0;
+    width:100%;
+    background:#020617;
+    padding:15px;
+    box-sizing:border-box;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+#modal{
+    display:none;
+    position:fixed;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.7);
+}
+
+.modal-box{
+    width:300px;
+    background:white;
+    color:black;
+    padding:20px;
+    border-radius:10px;
+    position:absolute;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin-bottom:10px;
+    box-sizing:border-box;
+}
+
+.close{
+    background:red;
+    margin-top:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="title">
+    SAFE PREMIUM SHOP
+</div>
+
+<div class="container" id="products"></div>
+
+<div class="cart">
+    <div id="cart">
+        0 ta | 0 so'm
+    </div>
+
+    <button onclick="openModal()" style="width:150px;">
+        Buyurtma
+    </button>
+</div>
+
+<div id="modal">
+
+    <div class="modal-box">
+
+        <h2>Buyurtma</h2>
+
+        <input type="text" id="name" placeholder="Ismingiz">
+
+        <input type="text" id="phone" placeholder="Telefon">
+
+        <button onclick="order()">
+            Yuborish
+        </button>
+
+        <button class="close" onclick="closeModal()">
+            Yopish
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+var products = [
+
+    {
+        name:"Telefon",
+        price:2000000,
+        img:"https://picsum.photos/300?1"
+    },
+
+    {
+        name:"Noutbuk",
+        price:5000000,
+        img:"https://picsum.photos/300?2"
+    },
+
+    {
+        name:"Quloqchin",
+        price:200000,
+        img:"https://picsum.photos/300?3"
+    },
+
+    {
+        name:"Smart Watch",
+        price:800000,
+        img:"https://picsum.photos/300?4"
+    }
+
+];
+
+var total = 0;
+var count = 0;
+
+function renderProducts(){
+
+    var container = document.getElementById("products");
+
+    var html = "";
+
+    for(var i = 0; i < products.length; i++){
+
+        html +=
+        '<div class="card">' +
+
+            '<img src="' + products[i].img + '">' +
+
+            '<div class="card-body">' +
+
+                '<h3>' + products[i].name + '</h3>' +
+
+                '<div class="price">' +
+                    products[i].price + ' so\'m' +
+                '</div>' +
+
+                '<button onclick="addToCart(' + products[i].price + ')">' +
+                    'Qo\'shish' +
+                '</button>' +
+
+            '</div>' +
+
+        '</div>';
+
+    }
+
+    container.innerHTML = html;
+}
+
+renderProducts();
+
+function addToCart(price){
+
+    total = total + price;
+
+    count = count + 1;
+
+    updateCart();
+}
+
+function updateCart(){
+
+    var cart = document.getElementById("cart");
+
+    cart.innerHTML =
+        count + " ta | " +
+        total + " so'm";
+}
+
+function openModal(){
+
+    document.getElementById("modal").style.display = "block";
+}
+
+function closeModal(){
+ document.getElementById("modal").style.display = "none";
+}
+
+function order(){
+
+    var name =
+        document.getElementById("name").value;
+
+    var phone =
+        document.getElementById("phone").value;
+
+    name = name.replace(/^\s+|\s+$/g,'');
+
+    phone = phone.replace(/^\s+|\s+$/g,'');
+
+    if(name == "" || phone == ""){
+
+        alert("Ma'lumot kiriting");
+
+        return;
+    }
+
+    if(count == 0){
+
+        alert("Savat bo'sh");
+
+        return;
+    }
+
+    alert(
+        "Buyurtma qabul qilindi!\n\n" +
+        "Ism: " + name + "\n" +
+        "Telefon: " + phone + "\n\n" +
+        "Jami: " + total + " so'm"
+    );
+
+    total = 0;
+    count = 0;
+
+    updateCart();
+
+    document.getElementById("name").value = "";
+
+    document.getElementById("phone").value = "";
+
+    closeModal();
+}
+
+</script>
+
+</body>
+</html>
